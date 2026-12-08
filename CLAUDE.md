@@ -51,7 +51,7 @@ the client's own published copy — still confirm with the client before treatin
 > ⚠️ **Domain migration risk:** mrsudzrgv.com currently runs on CleanCloud's website
 > builder, which also hosts the live `/book` flow. Repointing DNS to Vercel removes that
 > page. Before cutover, get the CleanCloud booking widget/hosted booking link and wire it
-> into the new site. [NEEDS INPUT — CleanCloud booking URL or embed code]
+> into the new site. → Resolved Dec 8 2026: widget embedded on `book.html`, served at `/book`.
 
 ---
 
@@ -113,8 +113,8 @@ the review widget is live).*
 - `<!-- GHL CONTACT FORM EMBED -->` — [NEEDS INPUT — form name]. Use the GHL embed; never a custom form.
   (Current site uses a CleanCloud contact form: Name*, Email*, Phone, Message*.)
 - `<!-- CLEANCLOUD BOOKING EMBED -->` — **client-specific addition.** Pickup & delivery
-  orders run through CleanCloud (web booking + CleanCloud app). [NEEDS INPUT — booking
-  widget code or hosted link]. All "Book Now / Schedule a Pickup" CTAs point here.
+  orders run through CleanCloud (web booking + CleanCloud app). **Wired** on `book.html`
+  (store ID 36175; widget CSS/JS on that page only). All "Book a Pickup" CTAs → `/book`.
 - `<!-- GHL CHAT WIDGET SCRIPT -->` — [NEEDS INPUT] (insert before `</body>`).
 - `<!-- GHL EXTERNAL TRACKING SCRIPT -->` — [NEEDS INPUT] (insert in `<head>`).
 - `<!-- GHL REVIEW WIDGET EMBED -->` — **KEEP THE SLOT, wire later.** 128 Google reviews
@@ -322,15 +322,19 @@ genuinely needs more/fewer.
 - Homepage `index.html`
 - About `about.html`
 - Contact / Thank-You `thank-you.html` (noindex, nofollow)
+- Book a Pickup `book.html` → served at `/book` (noindex, follow; CleanCloud widget)
 - Service pages under `/services/`: `wash-and-fold.html`, `laundry-pickup-delivery.html`,
   `self-service-laundry.html`, `ironing-steaming.html`, `comforter-cleaning.html`, `dry-cleaning.html`
 - City pages under `/areas/`: `pharr.html`, `mcallen.html`, `san-juan.html`, `edinburg.html`, `alamo.html`, `hidalgo.html`
 - Inventory/gallery page: **none in v1**
 - No pricing page, no promotions page, no contact page (contact = homepage section + GHL form)
 
-> **Redirects (locked) — 301 in `vercel.json` at cutover:**
-> `/pricing` → `/services/wash-and-fold.html` · `/promotions` → `/` · `/contact` → `/` ·
-> `/book` → `/services/laundry-pickup-delivery.html`
+> **Redirects (locked) — 301 in `vercel.json`:**
+> `/pricing` → `/services/wash-and-fold.html` · `/promotions` → `/` · `/contact` → `/`
+> **`/book` is a real page** (Dec 8 2026): `book.html` holds the CleanCloud booking widget
+> (store ID 36175), served at `/book` by a rewrite in `vercel.json` (`/book.html` 301 → `/book`).
+> noindex, follow; not in `sitemap.xml`. Every "Book a Pickup" CTA links to `/book`.
+> No `cleanUrls` — it would 308 every `.html` URL away from its canonical.
 
 ### City priority — FROZEN methodology, FILL the order
 Home city anchors the homepage + NAP. Deepest city page = highest-volume target and
@@ -617,7 +621,7 @@ layer. Intentional spacing tokens. A base→elevated→floating depth system.
   delivery. Needed before Prompt 4 (city pages).
 
 **Launch-blocking (needed before DNS cutover, not before build):**
-- CleanCloud booking widget/hosted link (the current `/book` dies when DNS moves)
+- ~~CleanCloud booking widget/hosted link~~ — wired on `/book` (Dec 8 2026); verify on the Vercel deploy before cutover
 - ~~GHL tracking number~~ — resolved: site uses the business line (956) 232-9274 (Nov 11 2026)
 - Logo original → palette derivation (or derive from the current-site logo URL above)
 - og-image.jpg (1200×630)
