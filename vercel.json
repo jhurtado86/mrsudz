@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/pricing", "destination": "/services/wash-and-fold.html", "statusCode": 301 },
+    { "source": "/promotions", "destination": "/", "statusCode": 301 },
+    { "source": "/contact", "destination": "/", "statusCode": 301 },
+    { "source": "/book.html", "destination": "/book", "statusCode": 301 }
+  ],
+  "rewrites": [
+    { "source": "/book", "destination": "/book.html" }
+  ]
+}
