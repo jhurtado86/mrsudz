@@ -66,3 +66,102 @@
 }
 .photo-frame--portrait { aspect-ratio: 3 / 4; }
 .photo-frame--portrait > img { object-position: center top; }
+
+/* ============================================================
+   TAP-TO-CALL — (956) 232-9274 · tel:+19562329274
+   Shared by every page (header call button, mobile round call
+   button, hero call line, mobile action bar + chat-bubble offset).
+   ============================================================ */
+
+/* ── Header call button (desktop nav, md+) — secondary to Book a Pickup ── */
+#navbar .nav-call {
+  padding: 9px 14px; font-size: 14px; white-space: nowrap;
+  color: var(--color-bg); border-color: rgba(255,255,255,0.32);
+}
+#navbar .nav-call:hover { border-color: var(--color-accent-bright); background: rgba(255,255,255,0.07); }
+#navbar.scrolled .nav-call { color: var(--color-ink); border-color: rgba(var(--color-dark-rgb), 0.22); }
+#navbar.scrolled .nav-call:hover { border-color: var(--color-accent-deep); background: rgba(var(--color-accent-rgb), 0.08); }
+#navbar .nav-call svg { flex-shrink: 0; }
+/* Icon + number at ≥1024px (measured: ~100px clear of the logo at 1024); icon-only on the
+   768–1023px tablet nav, where the link gap also tightens so the logo never touches the menu. */
+#navbar .nav-call .nav-call-num { display: none; }
+@media (min-width: 1024px) { #navbar .nav-call .nav-call-num { display: inline; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  #navbar .nav-row > .md\:flex { gap: 14px; }
+  #navbar .nav-cta { gap: 8px; margin-left: 0; }
+  #navbar .nav-cta .btn-primary { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ── Mobile header: round call button beside the hamburger ── */
+.nav-call-round {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0;
+  background: var(--color-accent); color: var(--color-ink);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.35) inset, 0 4px 14px -2px rgba(var(--color-accent-rgb), 0.45);
+  transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), background 0.18s cubic-bezier(0.4,0,0.2,1);
+}
+.nav-call-round:hover  { background: var(--color-accent-bright); transform: translateY(-1px); }
+.nav-call-round:active { transform: scale(0.94); }
+#navbar a.nav-call-round:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; border-radius: 999px; }
+#navbar.scrolled a.nav-call-round:focus-visible { outline-color: var(--color-accent-deep); }
+
+/* ── Hero: small secondary call line under the hero buttons ── */
+.hero-call {
+  margin-top: 18px; font-size: 15px; line-height: 1.5;
+  color: rgba(255,255,255,0.86); text-shadow: 0 1px 8px rgba(var(--color-ink-rgb), 0.45);
+}
+.hero-call a {
+  display: inline-block; padding: 6px 0; /* ≥ 28px tall tap area without breaking the text baseline */
+  color: var(--color-bg); font-weight: 700; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: rgba(var(--color-accent-bright-rgb), 0.7);
+  text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  transition: color 0.15s cubic-bezier(0.4,0,0.2,1), text-decoration-color 0.15s cubic-bezier(0.4,0,0.2,1);
+}
+.hero-call a:hover  { color: var(--color-accent-bright); text-decoration-color: var(--color-accent-bright); }
+.hero-call a:active { color: var(--color-accent); }
+.hero-call a svg { display: inline; vertical-align: -2px; margin-right: 6px; color: var(--color-accent-bright); }
+
+/* ── Mobile action bar (<768px): Call · Directions · Book ── */
+.mobile-actionbar { display: none; }
+@media (max-width: 767px) {
+  body.has-actionbar {
+    --actionbar-height: 60px;
+    --actionbar-offset: calc(var(--actionbar-height) + 1px + env(safe-area-inset-bottom, 0px)); /* +1px = top border */
+    padding-bottom: var(--actionbar-offset);
+  }
+  .mobile-actionbar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+    background: var(--color-dark);
+    border-top: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 -1px 0 rgba(var(--color-ink-rgb), 0.20), 0 -10px 28px -14px rgba(var(--color-ink-rgb), 0.55);
+    animation: actionbar-in 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .mobile-actionbar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: var(--actionbar-height); padding: 8px 4px;
+    color: var(--color-bg); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 12.5px;
+    letter-spacing: 0.01em; line-height: 1;
+    transition: background 0.15s cubic-bezier(0.4,0,0.2,1);
+  }
+  .mobile-actionbar a + a { border-left: 1px solid rgba(255,255,255,0.10); }
+  .mobile-actionbar a svg { color: var(--color-accent-bright); transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1); }
+  .mobile-actionbar a:hover  { background: rgba(255,255,255,0.06); }
+  .mobile-actionbar a:active { background: rgba(255,255,255,0.10); }
+  .mobile-actionbar a:active svg { transform: scale(0.9); }
+  .mobile-actionbar a:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: -4px; border-radius: 10px; }
+}
+@keyframes actionbar-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-actionbar { animation: none; }
+  .mobile-actionbar a svg, .nav-call-round, .hero-call a { transition: none; }
+}
+
+/* viewport-fit=cover (for the bar's safe-area padding) also exposes the side notch in
+   landscape — keep the standard 20px gutters clear of it. */
+html .px-5 {
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}

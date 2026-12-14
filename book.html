@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Book a Laundry Pickup | Mr. Sudz Laundromat</title>
   <meta name="description" content="Book a laundry pickup from Mr. Sudz Laundromat in Pharr, TX. Enter your address to see available pickup times and schedule online." />
   <meta name="keywords" content="book laundry pickup Pharr, laundry pickup and delivery Pharr TX, Mr. Sudz Laundromat" />
@@ -617,13 +617,22 @@
         <a href="/about.html" class="nav-link text-sm font-semibold text-muted hover:text-white transition-colors duration-150">About</a>
         <!-- OPTIONAL MODULE LINK (desktop nav, #reviews): re-enable with the Review widget module: <a href="/#reviews" class="nav-link text-sm font-semibold text-muted hover:text-white transition-colors duration-150">Reviews</a> -->
         <a href="/#contact" class="nav-link text-sm font-semibold text-muted hover:text-white transition-colors duration-150">Contact</a>
-        <a href="/book" class="btn-primary text-sm py-2.5 px-5 ml-2">
-          Book a Pickup
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
+        <!-- TAP-TO-CALL: header call button (secondary; icon-only <1280px, icon + number ≥1280px) -->
+        <div class="nav-cta flex items-center gap-3 ml-2">
+          <a href="tel:+19562329274" class="btn-outline nav-call" aria-label="Call Mr. Sudz at (956) 232-9274">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.54 6.54l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="nav-call-num">(956) 232-9274</span>
+          </a>
+          <a href="/book" class="btn-primary text-sm py-2.5 px-5">
+            Book a Pickup
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
       </div>
 
-      <!-- Mobile hamburger -->
+      <!-- Mobile: round call button + hamburger -->
+      <div class="md:hidden flex items-center gap-2.5">
+      <a href="tel:+19562329274" class="nav-call-round" aria-label="Call Mr. Sudz at (956) 232-9274"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.54 6.54l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
       <button id="hamburger" class="md:hidden p-2 rounded-lg border text-white transition-colors duration-150" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"/>
@@ -631,6 +640,7 @@
           <line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
       </button>
+      </div>
     </div>
 
     <!-- Mobile Menu -->
