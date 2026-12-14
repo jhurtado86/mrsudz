@@ -408,9 +408,19 @@
     .status-pill[data-state="closed"] { color: var(--color-silver); }
     .status-pill[data-state="closed"] .status-led { background: var(--color-muted-light); box-shadow: none; }
     @keyframes led { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .hours-rows { display: grid; gap: 10px; margin: 2px 0 0; }
+    .hours-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hours-row:first-child { padding-top: 4px; border-top: 0; }
+    .hours-days {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-silver); white-space: nowrap;
+    }
     .hours-readout {
-      font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900;
-      font-size: clamp(2rem, 13.5cqi, 4.1rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--color-bg);
+      margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700;
+      font-size: clamp(1.5rem, 9.5cqi, 2.9rem); line-height: 1; letter-spacing: -0.025em; color: var(--color-bg);
       white-space: nowrap;
     }
     .hours-readout .dash { color: var(--color-accent-bright); }
@@ -646,7 +656,7 @@
         "name": "Can I still drop off at the store?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Drop off any day from 7am to 10pm at 1032 W. Sam Houston Blvd., Ste. 6, in Pharr. See wash & fold drop-off."
+          "text": "Yes. Drop off any day of the week until 10pm at 1032 W. Sam Houston Blvd., Ste. 6, in Pharr. See wash & fold drop-off."
         }
       }
     ]
@@ -911,7 +921,7 @@
           <div class="fade-up order-1 lg:order-2" style="transition-delay: 0.1s;">
             <p class="eyebrow">Service Area</p>
             <h2 id="availability-heading" class="h2-split text-white mb-6">Is Pickup Available at My Address?</h2>
-            <p class="text-muted lede mb-5">The easiest way to find out is to book online. Enter your address when you book to check pickup availability and see the pickup times open to you.</p><p class="text-muted lede mb-5">Mr. Sudz is based at 1032 W. Sam Houston Blvd. in Pharr. If pickup isn't available at your address, you can always drop off for wash &amp; fold or wash it yourself at the store, any day from 7am to 10pm.</p><div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <p class="text-muted lede mb-5">The easiest way to find out is to book online. Enter your address when you book to check pickup availability and see the pickup times open to you.</p><p class="text-muted lede mb-5">Mr. Sudz is based at 1032 W. Sam Houston Blvd. in Pharr. If pickup isn't available at your address, you can always drop off for wash &amp; fold or wash it yourself at the store, any day of the week until 10pm.</p><div class="flex flex-wrap items-center gap-x-7 gap-y-4">
 <a href="/book" class="btn-primary ">Book a Pickup <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
             <a href="/services/wash-and-fold.html" class="link-arrow">Wash &amp; fold drop-off <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></div>
           </div>
@@ -1018,7 +1028,7 @@
               <svg class="faq-chevron flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-deep)" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="px-6 sm:px-7 pb-6 text-[15px]" style="color: var(--color-muted); line-height: 1.75; border-top: 1px solid rgba(var(--color-dark-rgb), 0.06);">
-              <div class="pt-4">Yes. Drop off any day from 7am to 10pm at 1032 W. Sam Houston Blvd., Ste. 6, in Pharr. See <a href="/services/wash-and-fold.html" class="font-bold underline" style="color: var(--color-accent-deep);">wash &amp; fold drop-off</a>.</div>
+              <div class="pt-4">Yes. Drop off any day of the week until 10pm at 1032 W. Sam Houston Blvd., Ste. 6, in Pharr. See <a href="/services/wash-and-fold.html" class="font-bold underline" style="color: var(--color-accent-deep);">wash &amp; fold drop-off</a>.</div>
             </div>
           </details>
 
@@ -1058,7 +1068,7 @@
           Skip the Pile.<br /><span style="color: var(--color-accent-bright);">Book a Pickup or Stop By.</span>
         </h2>
         <p class="text-muted lede mb-10 max-w-xl mx-auto">
-          Book a pickup online, or come see us on W. Sam Houston Blvd. in Pharr. We're open every day, 7am to 10pm.
+          Book a pickup online, or come see us on W. Sam Houston Blvd. in Pharr. We're open 7 days a week: Mon–Thu 9am to 10pm, Fri–Sun 7am to 10pm.
         </p>
         <div class="flex flex-wrap gap-4 justify-center">
           <a href="/book" class="btn-primary text-base px-8 py-4">
@@ -1071,7 +1081,7 @@
           </a>
         </div>
         <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-10">
-          <li class="flex items-center gap-1.5 text-muted text-sm"><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Open daily 7am–10pm</li>
+          <li class="flex items-center gap-1.5 text-muted text-sm"><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Open 7 days until 10pm</li>
           <li class="flex items-center gap-1.5 text-muted text-sm"><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Family-owned in Pharr</li>
           <li class="flex items-center gap-1.5 text-muted text-sm"><svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Pickup &amp; delivery</li>
         </ul>
@@ -1094,7 +1104,7 @@
             <img class="footer-logo" src="/brand_assets/logo.png" alt="Mr. Sudz Laundromat logo" width="300" height="151" loading="lazy" />
           </a>
           <p class="eyebrow" style="font-size: 11px; margin-bottom: 10px;">Laundry Day Made Easy</p>
-          <p class="text-muted text-sm mb-5" style="line-height: 1.7;">Family-owned and operated laundromat at 1032 W. Sam Houston Blvd., Ste. 6, Pharr, TX 78577. Open daily, 7am–10pm.</p>
+          <p class="text-muted text-sm mb-5" style="line-height: 1.7;">Family-owned and operated laundromat at 1032 W. Sam Houston Blvd., Ste. 6, Pharr, TX 78577. Mon–Thu 9am–10pm, Fri–Sun 7am–10pm.</p>
           <div class="space-y-2 mb-5">
             <a href="tel:+19562329274" class="footer-link flex items-center gap-2 text-sm font-semibold" style="color: var(--color-bg);">(956) 232-9274</a>
             <a href="mailto:info@mrsudzrgv.com" class="footer-link flex items-center gap-2 text-sm">info@mrsudzrgv.com</a>
@@ -1193,16 +1203,26 @@
       }
     });
 
-    // Live open/closed status — store hours are 7am–10pm daily, Pharr time (America/Chicago).
-    // Falls back to the static "Open daily" label if Intl time zones aren't available.
+    // Live open/closed status — Mon–Thu 9am–10pm, Fri–Sun 7am–10pm, Pharr time (America/Chicago).
+    // Falls back to the static "Open 7 days a week" label if Intl time zones aren't available.
     (() => {
       const pill = document.getElementById('open-status');
       if (!pill) return;
       try {
-        const hour = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' }).format(new Date()), 10);
-        const open = hour >= 7 && hour < 22;
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+        const get = (t) => parts.find((p) => p.type === t).value;
+        const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const day = DAYS.indexOf(get('weekday'));
+        const mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+        const opensAt = (d) => (d >= 1 && d <= 4 ? 9 : 7); // Mon–Thu 9:00, Fri–Sun 7:00
+        const CLOSE = 22 * 60;
+        const open = mins >= opensAt(day) * 60 && mins < CLOSE;
+        let label;
+        if (open) label = 'Open now · until 10 PM';
+        else if (mins < opensAt(day) * 60) label = 'Closed now · opens ' + opensAt(day) + ' AM';
+        else label = 'Closed now · opens ' + opensAt((day + 1) % 7) + ' AM tomorrow';
         pill.dataset.state = open ? 'open' : 'closed';
-        pill.querySelector('.status-text').textContent = open ? 'Open now · until 10 PM' : 'Closed now · opens 7 AM';
+        pill.querySelector('.status-text').textContent = label;
       } catch (e) { /* keep static label */ }
     })();
 
