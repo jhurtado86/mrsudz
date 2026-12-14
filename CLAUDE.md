@@ -4,6 +4,13 @@
 > **DECISIONS (resolved)** at the bottom. The ONLY open client input is the **delivery
 > zone**, which sets each city page's angle (it does not block Prompts 0–3).
 > Any remaining `[NEEDS INPUT]` is backfill: build without the claim, never invent it.
+>
+> **Client update (email, Dec 14 2026):** (1) new hours — Mon–Thu 9am–10pm, Fri–Sun
+> 7am–10pm (the old "open daily 7am–10pm" is **SUPERSEDED**); (2) new service #7,
+> **Commercial Laundry**; (3) two new service areas, **Mission** and **Las Milpas** (a
+> neighborhood in south Pharr, not a city). (4) Client-supplied About intro and (5) contact
+> section copy — published verbatim; the client's own words there (e.g. "locally owned and
+> family-operated," "professional wash, dry & fold") are approved for those blocks only.
 
 ---
 
@@ -34,11 +41,11 @@ the client's own published copy — still confirm with the client before treatin
 | Token | Resolved value |
 |---|---|
 | Business name | Mr. Sudz Laundromat (short brand: Mr. Sudz) |
-| Service One … Six | 1. Wash, Dry & Fold · 2. Laundry Pickup & Delivery · 3. Self-Service Laundry · 4. Ironing & Steaming · 5. Comforter & Bedding Cleaning · 6. Dry Cleaning |
-| service slugs | `wash-and-fold` · `laundry-pickup-delivery` · `self-service-laundry` · `ironing-steaming` · `comforter-cleaning` · `dry-cleaning` |
+| Service One … Seven | 1. Wash, Dry & Fold · 2. Laundry Pickup & Delivery · 3. Self-Service Laundry · 4. Ironing & Steaming · 5. Comforter & Bedding Cleaning · 6. Dry Cleaning · 7. Commercial Laundry *(added Dec 14 2026, client email)* |
+| service slugs | `wash-and-fold` · `laundry-pickup-delivery` · `self-service-laundry` · `ironing-steaming` · `comforter-cleaning` · `dry-cleaning` · `commercial-laundry` |
 | Primary city | Pharr, TX (physical location; anchors NAP + homepage) |
-| City 2 … City 6 | McAllen · San Juan · Edinburg · Alamo · Hidalgo (delivery coverage per city = [NEEDS INPUT]) |
-| city slugs | `pharr` · `mcallen` · `san-juan` · `edinburg` · `alamo` · `hidalgo` |
+| City 2 … City 6 (+ areas) | McAllen · San Juan · Edinburg · Alamo · Hidalgo · Mission · Las Milpas (Pharr neighborhood) — Mission + Las Milpas added Dec 14 2026 (client email). Delivery coverage per area = [NEEDS INPUT] |
+| city slugs | `pharr` · `mcallen` · `san-juan` · `edinburg` · `alamo` · `hidalgo` · `mission` · `las-milpas` |
 | Region | Rio Grande Valley (RGV), Hidalgo County, TX |
 | Phone (site) | **(956) 232-9274** — the business line (Juan, Nov 11 2026; supersedes the GHL-tracking-number rule). `tel:+19562329274`, schema `"+19562329274"`. Same number as GBP (DECISION #6). |
 | Email | info@mrsudzrgv.com *(from current site)* |
@@ -157,7 +164,7 @@ but adapts these pieces. Prompt 0 must report which of these exist in the templa
   delivery as the add-on.
 
 **Add (sections a contractor template won't have):**
-- **Hours + Visit block** (open daily 7am–10pm, address, map, parking) — homepage, near top.
+- **Hours + Visit block** (Mon–Thu 9am–10pm, Fri–Sun 7am–10pm, address, map, parking) — homepage, near top.
 - **Amenities block** (free Wi-Fi, charging stations, etc. — confirmed items only).
 - **Pricing block** — on the Wash & Fold and Comforter pages only (see Price list; DECISION #1).
 - ~~Promotions band~~ — **decided: no promotions anywhere on the site.**
@@ -224,7 +231,7 @@ warranty sections, crew/technician bios.
 - Delivery area / radius / zip codes: [NEEDS INPUT — the ONE open client question; sets city-page angles]
 - Delivery minimums, fees, turnaround time: **not stated on the site** — route to "book online to see pickup times."
 - Intake method / primary CTA framing: **Book a pickup online (CleanCloud)** for
-  delivery; **"Visit us — open daily 7am–10pm"** for self-service; phone as secondary.
+  delivery; **"Visit us — open 7 days a week, until 10pm"** for self-service; phone as secondary.
   Booking also available via the **CleanCloud app**.
 - Payment at machines: **not stated on the site** (unconfirmed — do not say coin, card, or app).
 - Machines: describe only as modern, high-efficiency, fast (client's own words). No counts,
@@ -269,12 +276,16 @@ warranty sections, crew/technician bios.
 first-order offer anywhere (they change too often to keep accurate).
 
 ### Hours (for `openingHoursSpecification`)
-- Open daily 7:00am–10:00pm *(from current site)* → `Mo-Su 07:00-22:00`
+- **Mon–Thu 9:00am–10:00pm · Fri–Sun 7:00am–10:00pm** *(client update email, Dec 14 2026)*
+  → two `openingHoursSpecification` entries: `Mo,Tu,We,Th 09:00-22:00` and `Fr,Sa,Su 07:00-22:00`.
+  Live "Open now" pill (America/Chicago): Mon–Thu opens 9:00, Fri–Sun opens 7:00, all close 22:00.
+- ~~Open daily 7:00am–10:00pm → `Mo-Su 07:00-22:00`~~ — **SUPERSEDED Dec 14 2026.** Never write
+  "open daily 7am" again. "Open 7 days a week" / "until 10 PM" is still true and fine.
 - No last-wash or drop-off cutoff claims.
 
 ---
 
-## Services — FROZEN methodology, FILL the six
+## Services — FROZEN methodology, FILL the seven
 
 **FROZEN:** select service pages for search volume + lead intent (broad high-intent
 categories over narrow component terms). Minor/related services fold in as on-page
@@ -300,6 +311,12 @@ genuinely needs more/fewer.
     pants, sweaters; workwear + special-occasion angle). This is the "In-Store" price
     group. Copy never says "on-site" / "in-house" or states a turnaround (unconfirmed) —
     frame as "drop off your dry cleaning at Mr. Sudz."
+  - Commercial Laundry — `/services/commercial-laundry.html` (**added Dec 14 2026**, client
+    email). Confirmed audiences (client's words): hotels and motels, Airbnb and vacation
+    rentals, salons and spas, gyms, and other local businesses. Frame as customized laundry
+    solutions for local businesses. **No** volumes, contracts, pickup schedules, turnaround,
+    pricing, or past clients. Primary CTA = contact form / call ("Ask about a laundry plan
+    for your business"); secondary = Book a Pickup. Uses the standard-service photo tier (2).
 - **Folded-in sub-services (sections/FAQ, not pages):** starch options (regular/heavy),
   school & band uniform pressing, retail laundry bags & hangers.
 
@@ -324,8 +341,10 @@ genuinely needs more/fewer.
 - Contact / Thank-You `thank-you.html` (noindex, nofollow)
 - Book a Pickup `book.html` → served at `/book` (noindex, follow; CleanCloud widget)
 - Service pages under `/services/`: `wash-and-fold.html`, `laundry-pickup-delivery.html`,
-  `self-service-laundry.html`, `ironing-steaming.html`, `comforter-cleaning.html`, `dry-cleaning.html`
-- City pages under `/areas/`: `pharr.html`, `mcallen.html`, `san-juan.html`, `edinburg.html`, `alamo.html`, `hidalgo.html`
+  `self-service-laundry.html`, `ironing-steaming.html`, `comforter-cleaning.html`, `dry-cleaning.html`,
+  `commercial-laundry.html`
+- City pages under `/areas/`: `pharr.html`, `mcallen.html`, `san-juan.html`, `edinburg.html`, `alamo.html`, `hidalgo.html`,
+  `mission.html`, `las-milpas.html`
 - Inventory/gallery page: **none in v1**
 - No pricing page, no promotions page, no contact page (contact = homepage section + GHL form)
 
@@ -357,6 +376,10 @@ city page's angle is set by what's TRUE for that city:
   4. **Edinburg** — large market north (UTRGV students/renters = wash & fold demand)
   5. **Alamo** — east along the same corridor
   6. **Hidalgo** — south of Pharr
+  7. **Mission** — west of McAllen *(added Dec 14 2026, client email)*
+  8. **Las Milpas** — neighborhood in south Pharr, close to the storefront *(added Dec 14
+     2026)*. NOT a city: page frames it as part of Pharr served by the same W. Sam Houston
+     Blvd. location. Schema `areaServed` uses `Place` (contained in Pharr), never `City`.
 - Delivery zone answer only changes each page's angle, never the list.
 
 ---
@@ -373,7 +396,7 @@ implementation.
 
 GBP categories for the prompt (working set — Juan will correct if the profile differs):
 primary **Laundromat**; secondaries **Laundry Service**, **Dry Cleaner**. GBP services = the
-six service pages.
+seven service pages.
 
 ---
 
@@ -424,7 +447,7 @@ intro + unique "why [City] chooses us" per page.
 **Title/description patterns:**
 - Homepage: `Laundromat in Pharr, TX | Mr. Sudz Laundromat` —
   "Clean laundromat in Pharr, TX with self-service machines, wash & fold, ironing, and
-  pickup & delivery. Open daily 7am–10pm. Book a pickup today."
+  pickup & delivery. Open 7 days a week until 10pm. Book a pickup today."
 - Service page: `[Service] in Pharr, TX | Mr. Sudz` — flagship leads with
   "Wash & Fold Laundry Service" (not "Laundromat") per the collision rule.
 - City page: `Laundry Service & Delivery in [City], TX | Mr. Sudz` (adjust per final
@@ -617,7 +640,7 @@ layer. Intentional spacing tokens. A base→elevated→floating depth system.
 ## Active Blockers
 
 **Open client input (does NOT block Prompts 0–3):**
-- Delivery zone — which of Pharr, McAllen, San Juan, Edinburg, Alamo, Hidalgo get pickup &
+- Delivery zone — which of Pharr (incl. Las Milpas), McAllen, San Juan, Edinburg, Alamo, Hidalgo, Mission get pickup &
   delivery. Needed before Prompt 4 (city pages).
 
 **Launch-blocking (needed before DNS cutover, not before build):**
@@ -651,6 +674,12 @@ layer. Intentional spacing tokens. A base→elevated→floating depth system.
 12. Blocker split → as listed above.
 13. Reviews → no count/stars/testimonials until the widget is live.
 14. FAQ → write fresh per SEO-CONTENT-PROMPT.md from confirmed facts.
+
+**Client update — email, Dec 14 2026:**
+15. Hours → Mon–Thu 9am–10pm, Fri–Sun 7am–10pm. Supersedes "open daily 7am–10pm."
+16. 7th service → Commercial Laundry (`/services/commercial-laundry.html`); offer catalog = 7.
+17. Areas → add Mission (city) and Las Milpas (south-Pharr neighborhood, never called a city).
+18. About intro + homepage contact intro → client's exact text, verbatim.
 
 Anything not confirmed defaults to Claude's recommendation already written above; Juan will
 call out changes later as `CLAUDE.md` edits.
